@@ -1,0 +1,15 @@
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_RPC_URL=$https://sepolia.infura.io/v3/3c8003497c684f47ad60197b0850904a
+      - VITE_TOKEN_ADDRESS=$0x789025B2c303a215Ba9881c500e641194Ba44615
+      - VITE_FAUCET_ADDRESS=$0x214d47d96FA7DdF0fd13a6b8faf4538adB246C07
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
